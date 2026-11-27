@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pratik Gyawali</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE  personal research site: precise, quiet confidence, for PhD committees
+   IDEA   a granular synthesis cloud: the thing his thesis inverts
+   PICTURE live grain cloud in time x pitch, driven by the thesis's 3 controls, playable
+   COLOUR cobalt field #2233c8 leads, paper white, signal orange #ff5a36 accent
+   TYPE   Archivo 800 display + Inter text
+   LAYOUT hero band: name + focus top, cloud full width beneath with controls; then research, projects, software, sound, contact */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c0f24);--ink:light-dark(#10132b,#eef0ff);--mute:light-dark(#4a4f6e,#a9aed0);--line:light-dark(#dfe2f0,#262b52);--cob:light-dark(#2233c8,#1a2596);--cobd:light-dark(#1a28a0,#131c78);--acc:#ff5a36;--card:light-dark(#f4f5fb,#14183a)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;letter-spacing:-.02em;line-height:1.05;margin:0;text-wrap:balance}
+h2{font-size:clamp(30px,4vw,44px);font-weight:800}
+h3{font-size:21px;font-weight:700;line-height:1.2}
+p{margin:0 0 12px;max-width:68ch}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(36px,5vw,72px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+nav{position:sticky;top:0;z-index:5;background:var(--cob);color:#fff;padding:12px max(5vw,16px)}
+nav .wrap{display:flex;flex-wrap:wrap;gap:6px 22px;align-items:center}
+nav b{font-family:Archivo;font-weight:800;font-size:18px;margin-right:auto}
+nav a{text-decoration:none;font-weight:500;font-size:15px;opacity:.85;padding:6px 0}
+nav a:hover,nav a:focus-visible{opacity:1;text-decoration:underline}
+.hero{background:var(--cob);color:#fff;padding-top:clamp(24px,4vw,56px)}
+.hero h1{font-size:clamp(44px,7vw,84px);font-weight:800}
+.lede{font-size:clamp(17px,1.6vw,20px);max-width:60ch;margin-top:16px;color:#e4e8ff}
+.meta{display:flex;flex-wrap:wrap;gap:10px 24px;margin-top:18px;font-size:15px;color:#cfd5ff}
+.meta a{color:#fff}
+.stage{margin-top:28px;background:var(--cobd);border-radius:14px;padding:16px;display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:16px}
+.fig{position:relative;min-height:320px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.ctl{display:flex;flex-direction:column;gap:12px;font-size:14px}
+.ctl label{display:flex;justify-content:space-between;gap:8px;color:#e4e8ff}
+.ctl output{font-variant-numeric:tabular-nums;color:#fff;font-weight:600;white-space:nowrap}
+input[type=range]{width:100%;accent-color:var(--acc);height:28px}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
+button{font:600 15px Inter,sans-serif;border:0;border-radius:999px;padding:11px 18px;min-height:44px;cursor:pointer;background:var(--acc);color:#1a0a05}
+button.ghost{background:transparent;color:#fff;box-shadow:inset 0 0 0 1.5px #fff8}
+button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.cap{font-size:14px;color:#cfd5ff;margin-top:10px;max-width:none}
+.grid2{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start;margin-top:24px}
+.tag{font-size:14px;color:var(--mute);margin:8px 0 14px}
+.facts{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.facts li{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.facts b{display:block;font-family:Archivo;font-size:17px}
+.facts span{font-size:15px;color:var(--mute)}
+.params{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:18px 0}
+.params div{border-left:3px solid var(--acc);padding:4px 0 4px 12px;font-size:15px}
+.params b{display:block}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:24px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;display:flex;flex-direction:column}
+.card p{font-size:15.5px}
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:10px;margin:6px 0 14px}
+.nums div{font-size:14px;color:var(--mute);line-height:1.35}
+.nums strong{display:block;font-family:Archivo;font-weight:800;font-size:clamp(22px,2.4vw,28px);color:var(--ink);white-space:nowrap}
+.card .go{margin-top:auto;font-weight:600;font-size:15px}
+.card .go a{color:var(--cob);text-decoration-thickness:2px;text-underline-offset:3px}
+:root[data-theme=dark] .card .go a{color:#9fb0ff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .card .go a{color:#9fb0ff}}
+.neg{display:inline-block;font-size:13px;font-weight:600;background:color-mix(in srgb,var(--acc) 18%,transparent);color:var(--ink);border-radius:999px;padding:2px 10px;margin-bottom:10px}
+.also{margin-top:18px;font-size:15px;color:var(--mute)}
+.alt{background:var(--card);border-block:1px solid var(--line)}
+.three{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:24px}
+.three>div{border-top:2px solid var(--ink);padding-top:14px}
+.three p{font-size:15.5px}
+.tl{list-style:none;padding:0;margin:20px 0 0}
+.tl li{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:16px;padding:14px 0;border-top:1px solid var(--line)}
+.tl time{font-weight:600;white-space:nowrap;color:var(--mute);font-size:15px}
+.tl p{font-size:15.5px;margin:4px 0 0}
+.contact{background:var(--cob);color:#fff}
+.contact h2{font-size:clamp(34px,5vw,56px)}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:20px}
+.mail{font-size:clamp(18px,2.4vw,24px);font-weight:600;overflow-wrap:anywhere}
+footer{font-size:14px;color:#cfd5ff;margin-top:36px}
+@media(max-width:900px){.stage{grid-template-columns:minmax(0,1fr)}.grid2{grid-template-columns:minmax(0,1fr)}.three{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){.cards{grid-template-columns:minmax(0,1fr)}.params{grid-template-columns:minmax(0,1fr)}.fig{min-height:240px}.tl li{grid-template-columns:minmax(0,1fr);gap:2px}nav a{font-size:14px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><b>Pratik Gyawali</b><a href="#research">Research</a><a href="#projects">Projects</a><a href="#software">Software</a><a href="#sound">Sound</a><a href="#path">Education</a><a href="#contact">Contact</a></div></nav>
+
+<header class="hero band" id="top"><div class="wrap">
+  <h1>Pratik Gyawali</h1>
+  <p class="lede">I work on inverse problems in audio: recovering the controls of a sound synthesiser from the sound it made, even when many different settings produce the same result.</p>
+  <div class="meta"><span>MSc Data Science and Computational Intelligence, Coventry University (Softwarica College)</span><span>Kathmandu, Nepal</span><a href="https://github.com/axiomatic-42994">github.com/axiomatic-42994</a></div>
+  <div class="stage">
+    <div class="fig" id="fig"><svg id="cloud" role="img" aria-label="Granular synthesis grain cloud: grains plotted by time and pitch"></svg></div>
+    <div class="ctl">
+      <label for="dur">Grain duration <output id="o-dur"></output></label><input id="dur" type="range" min="0" max="100" value="55">
+      <label for="den">Grain rate <output id="o-den"></output></label><input id="den" type="range" min="0" max="100" value="30">
+      <label for="disp">Pitch spread <output id="o-disp"></output></label><input id="disp" type="range" min="0" max="12" step="0.5" value="4">
+      <div class="btns"><button id="play" type="button">Play</button><button id="reseed" class="ghost" type="button">New seed</button></div>
+    </div>
+  </div>
+  <p class="cap">These are the three controls my thesis tries to recover, over the same ranges the study uses. Grains start at random (Poisson) times, so two seeds of the same settings never sound identical, and once grains pile up, different settings can sound alike. Playback is shortened at high rates to keep your browser responsive.</p>
+</div></header>
+
+<section class="band" id="research"><div class="wrap">
+  <h2>Research: inverting granular synthesis</h2>
+  <div class="grid2">
+    <div>
+      <h3>Recovering Granular Synthesis Controls from Audio: A Comparative Evaluation of Machine Learning Approaches Under Stochastic Non-Identifiability</h3>
+      <p class="tag">MSc thesis, Coventry University via Softwarica College · supervised by Manoj Shrestha · 2026, in progress</p>
+      <p>Given a recording of a granular texture, can a model tell you the settings that made it? I render every clip with my own NumPy synthesiser, Poisson grain onsets and Hann-windowed grains, so each of the 40,000+ clips comes with its exact ground-truth controls. Loudness is normalised away first, so the question becomes which statistics of the sound still carry each control.</p>
+      <p>The hard part is that the synthesiser is random. The same controls produce a different grain pattern every time, and as grains overlap, different controls produce audio that is statistically alike. I compare spectral, higher-order, envelope and texture-statistic features across ridge regression, random forests, MLPs, a kurtosis-based method-of-moments estimator and neural posterior estimation, and ask whether a posterior can report its own uncertainty honestly.</p>
+      <div class="params">
+        <div><b>Grain duration</b>10–200 ms per grain</div>
+        <div><b>Grain rate</b>10–2,000 grains per second</div>
+        <div><b>Pitch spread</b>0–12 semitones around 440 Hz</div>
+        <div><b>Overlap</b>rate × duration, from about 0.1 to 400</div>
+      </div>
+    </div>
+    <ul class="facts">
+      <li><b>Prespecified and timestamped</b><span>Five confirmatory hypotheses with Holm correction, fixed in a version-controlled protocol and deposited on Zenodo with a third-party timestamp before the confirmatory analysis.</span></li>
+      <li><b>Reproducible by construction</b><span>Seeded generators, pinned environment, 243 automated tests, and every output hashed against the commit that produced it. Independent audits at each stage.</span></li>
+      <li><b>Status</b><span>Confirmatory run complete on 6,400 held-out clips: all five prespecified predictions held, including two anticipated negative results on posterior calibration. Write-up in progress; code available on request, public on submission.</span></li>
+      <li><b>Next</b><span>Exploratory follow-ups on finite-record behaviour of the estimators, then an analysis tool for producers that explains a sound's granular character.</span></li>
+    </ul>
+  </div>
+</div></section>
+
+<section class="band alt" id="projects"><div class="wrap">
+  <h2>Selected projects</h2>
+  <p class="tag" style="margin-top:12px">I report what the evidence supports, including when a model fails. Two of these results are negative, and they are written up as such.</p>
+  <div class="cards" id="cards"></div>
+  <p class="also">Also: non-linear regression with AIC/BIC, cross-validation and approximate Bayesian computation on blood-glucose data; a Django vertical search engine with a Naive Bayes classifier written from scratch.</p>
+</div></section>
+
+<section class="band" id="software"><div class="wrap">
+  <h2>Software I ship</h2>
+  <div class="three">
+    <div><h3>Daily Christ</h3><p class="tag">Android · Expo / React Native</p><p>Daily verse app with scheduled local notifications at 6am and 3pm, a year of bundled verses, favourites and history. In Google Play closed testing.</p></div>
+    
+    <div><h3>Fernhollow Labs</h3><p class="tag">My Google Play developer label</p><p>I build and release apps end to end, coordinating several AI coding agents under a written handoff and audit protocol, with every change reviewed before it lands.</p></div>
+  </div>
+</div></section>
+
+<section class="band alt" id="sound"><div class="wrap grid2" style="margin-top:0">
+  <div><h2>Sound</h2><p class="tag" style="margin-top:12px">Producer · Ableton Live 12</p></div>
+  <div><p>I produce electronic music and mix and master my own work, with a focus on sound design and granular synthesis.</p><p>Research interests here: intelligent music production, especially mixing, mastering, loudness and dynamics.</p></div>
+</div></section>
+
+<section class="band" id="path"><div class="wrap">
+  <h2>Education and experience</h2>
+  <ul class="tl">
+    <li><time>2025 – 2027</time><div><b>MSc Data Science and Computational Intelligence</b><p>Softwarica College of IT &amp; E-Commerce, Kathmandu; degree awarded by Coventry University, UK. Modules include statistical methods, neural networks, advanced machine learning, big data and visualisation, information retrieval.</p></div></li>
+    <li><time>Jun – Aug 2025</time><div><b>Digital Marketing and SEO Intern</b><p>Himchuli SteelTech Industries, Kathmandu. Search optimisation, keyword research, content strategy and analytics.</p></div></li>
+    <li><time>2021 – 2024</time><div><b>BSc Computer Science and Software Engineering</b><p>Patan College for Professional Studies, Lalitpur; degree awarded by University of Bedfordshire, UK. First Class Honours. Final-year project: a cross-platform fitness app in Flutter.</p></div></li>
+  </ul>
+</div></section>
+
+<section class="band contact" id="contact"><div class="wrap">
+  <h2>Get in touch</h2>
+  <p style="color:#e4e8ff;margin-top:12px">I am preparing applications for PhD programmes in audio and music machine learning. I am happy to share code, the thesis protocol or reports.</p>
+  <div class="row"><span class="mail" id="mail">pratik.gyawali994@gmail.com</span><button id="copy" type="button">Copy email</button><a class="mail" style="font-size:17px" href="https://github.com/axiomatic-42994">GitHub</a></div>
+  <footer>Pratik Gyawali · Kathmandu, Nepal</footer>
+</div></section>
+
+<script>
+{
+const projects=[
+ {t:"Relief routing after the 2015 Nepal earthquake",tag:"Advanced Machine Learning · team of 3 · I conceived the project and led simulation",p:"I built the Kathmandu road network in SUMO from OpenStreetMap, modelled roads blocked by debris, and wrote the Python TraCI controller that reroutes a 150-vehicle relief fleet in real time. Telemetry showed both strategies fail on destinations cut off entirely, and that SUMO's teleport mechanic had hidden those failures in the static baseline.",n:[["70.8% → 89.2%","delivery fulfilment, static vs dynamic"],["87 s → 3 s","mean queueing delay"]],l:["https://github.com/axiomatic-42994/nepal-earthquake-relief-simulation","Simulation code"]},
+ {t:"Market regimes and breakouts on the Nepal Stock Exchange",tag:"Machine Learning module",neg:"Negative result reported",p:"Leakage-audited pipeline over 13 years of daily prices for 41 stocks, with strict time splits and walk-forward validation. Tree models scored a perfect 1.000 until I removed the features that define the labels. On 6,055 breakouts, a permutation test showed daily prices carry no reliable continuation signal.",n:[["0.826","regime macro F1, strict features"],["p = 0.68","breakout permutation test"]],l:["https://github.com/axiomatic-42994/nepse-ohlcv-pipeline","Code"]},
+ {t:"Mean reversion in the ETH/BTC spread",tag:"Artificial Neural Networks module",neg:"GRU failure reported, not tuned away",p:"Rolling-OLS hedged spread built from 7.6 million minute bars with audited UTC alignment. A 769-parameter MLP on engineered state features beat the majority baseline; a matched GRU on raw sequences collapsed to a constant prediction, and I kept that result rather than tuning on the test set.",n:[["78.9%","MLP accuracy vs 68.3% baseline"],["84.1%","precision when it signals reversion"]],l:["https://github.com/axiomatic-42994/ANN-BTC-ETH-Spread-Divergence-and-Mean-Reversion.","Code"]},
+ {t:"What makes a banger? 576,694 Spotify tracks",tag:"Big Data Management and Visualisation",p:"PySpark MLlib pipeline over a century of music. Gradient-boosted trees modelled popularity, a random forest told pre- and post-2000 recordings apart from audio descriptors alone, and K-means found six sonic archetypes, all shown in a Tableau dashboard.",n:[["0.841","ROC-AUC, era from audio alone"],["R² 0.462","popularity, vs 0.371 linear"]],l:["","Report available on request"]}
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+document.getElementById('cards').innerHTML=projects.map(x=>`<article class="card">${x.neg?`<span class="neg">${esc(x.neg)}</span>`:''}<h3>${esc(x.t)}</h3><p class="tag">${esc(x.tag)}</p><div class="nums">${x.n.map(([a,b])=>`<div><strong>${esc(a)}</strong>${esc(b)}</div>`).join('')}</div><p>${esc(x.p)}</p>${x.l[1]?`<p class="go">${x.l[0]?`<a href="${esc(x.l[0])}">${esc(x.l[1])}</a>`:esc(x.l[1])}</p>`:''}</article>`).join('');
+
+const $=id=>document.getElementById(id);
+const s=$('cloud'),fig=$('fig');
+let seed=7;
+const rng=k=>{let v=k;return()=>{v=v*16807%2147483647;return(v-1)/2147483646}};
+const gauss=r=>{const u=Math.max(r(),1e-9),v=r();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)};
+const P=()=>({dur:10*Math.pow(20,+$('dur').value/100),den:10*Math.pow(200,+$('den').value/100),disp:+$('disp').value,sym:0.5});
+function grains(T=2,cap=1500){const p=P(),r=rng(seed),out=[];const n=Math.min(cap,Math.round(p.den*T));for(let i=0;i<n;i++){out.push({t:r()*T,st:(2*r()-1)*p.disp,d:p.dur/1000,a:0.55+0.45*r()})}return out}
+function draw(){
+  const p=P();
+  $('o-dur').textContent=Math.round(p.dur)+' ms';$('o-den').textContent=Math.round(p.den)+' /s';$('o-disp').textContent='± '+p.disp+' st';
+  const W=fig.clientWidth,H=fig.clientHeight;if(!W||!H)return;
+  const L=W<520?8:40,R=8,Tp=10,B=28,T=2,span=13;
+  const x=t=>L+(t/T)*(W-L-R),y=st=>Tp+(H-Tp-B)*(0.5-st/(2*span));
+  let g='';
+  for(let k=-12;k<=12;k+=6){const yy=y(k);g+=`<line x1="${L}" x2="${W-R}" y1="${yy}" y2="${yy}" stroke="#ffffff" stroke-opacity="${k?0.12:0.28}"/>`;if(W>=520)g+=`<text x="${L-8}" y="${yy+4}" text-anchor="end" fill="#cfd5ff" font-size="12">${k>0?'+':''}${k}</text>`}
+  const hh=Math.max(6,Math.min(18,(H-Tp-B)/14));
+  for(const q of grains()){
+    const x0=x(q.t),w=Math.max(3,(q.d/T)*(W-L-R)),pk=x0+w*p.sym,yy=y(Math.max(-span,Math.min(span,q.st)));
+    g+=`<path d="M${x0} ${yy} Q${(x0+pk)/2} ${yy-hh*q.a*0.15} ${pk} ${yy-hh*q.a} Q${(pk+x0+w)/2} ${yy-hh*q.a*0.15} ${x0+w} ${yy} Z" fill="#ff5a36" fill-opacity="${0.35+0.5*q.a}" stroke="#ffd2c6" stroke-opacity=".5" stroke-width=".6"/>`;
+  }
+  g+=`<text x="${W-R}" y="${H-8}" text-anchor="end" fill="#cfd5ff" font-size="12">time, 2 s →</text>`;
+  if(W>=520)g+=`<text x="${L}" y="${H-8}" fill="#cfd5ff" font-size="12">pitch offset in semitones</text>`;
+  s.innerHTML=g;
+}
+const ro=new ResizeObserver(draw);ro.observe(fig);
+for(const id of['dur','den','disp'])$(id).addEventListener('input',draw);
+$('reseed').addEventListener('click',()=>{seed=(seed*48271)%2147483647||11;draw()});
+let ctx=null;
+$('play').addEventListener('click',()=>{
+  try{
+    ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();
+    if(ctx.state==='suspended')ctx.resume();
+    const p=P(),T=Math.min(2,600/p.den),t0=ctx.currentTime+0.05,master=ctx.createGain();master.gain.value=Math.min(0.5,1.2/Math.sqrt(Math.max(1,p.den*p.dur/1000)));master.connect(ctx.destination);
+    for(const q of grains(T,1200)){
+      const o=ctx.createOscillator(),e=ctx.createGain(),st=t0+q.t,a=Math.max(0.002,q.d*p.sym),rl=Math.max(0.002,q.d*(1-p.sym));
+      o.type='sine';o.frequency.value=440*Math.pow(2,q.st/12);
+      e.gain.setValueAtTime(0,st);e.gain.linearRampToValueAtTime(0.4*q.a,st+a);e.gain.linearRampToValueAtTime(0,st+a+rl);
+      o.connect(e).connect(master);o.start(st);o.stop(st+a+rl+0.01);
+    }
+  }catch(err){$('play').textContent='Audio unavailable'}
+});
+$('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('mail').textContent);$('copy').textContent='Copied'}catch(e){$('copy').textContent='Select and copy above'}setTimeout(()=>{$('copy').textContent='Copy email'},2000)});
+draw();
+}
+</script>
+</body>
+</html>
